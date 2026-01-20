@@ -9,7 +9,7 @@ class RegistrationsController < ApplicationController
         user: { id: user.id, email: user.email } },
         status: :created
     else
-      render json: { errors: user.errors.full_message }, status: :unprocessable_entity
+      render_errors(user)
     end
   end
 
