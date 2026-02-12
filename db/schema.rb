@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_18_164902) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_19_154750) do
   create_table "comments", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -30,6 +30,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_18_164902) do
     t.string "title"
     t.datetime "updated_at", null: false
     t.index ["assignee_id"], name: "index_issues_on_assignee_id"
+    t.index ["project_id", "status", "created_at"], name: "index_issues_on_project_id_and_status_and_created_at"
     t.index ["project_id"], name: "index_issues_on_project_id"
   end
 
